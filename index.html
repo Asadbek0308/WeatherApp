@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weather App</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/daisyui@5"
+      rel="stylesheet"
+      type="text/css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+      #weather-bg {
+        transition: all 1s ease-in-out;
+      }
+
+      /* Animated gradient (Clear) */
+      .bg-clear {
+        background: linear-gradient(-45deg, #ffcf33, #ff9f1c, #ff6f00, #ffba08);
+        background-size: 400% 400%;
+        animation: gradientMove 8s ease infinite;
+      }
+
+      /* Clouds */
+      .bg-clouds {
+        background: linear-gradient(-45deg, #8e9eab, #eef2f3);
+        background-size: 400% 400%;
+        animation: gradientMove 10s ease infinite;
+      }
+
+      /* Rain */
+      .bg-rain {
+        background: linear-gradient(-45deg, #3a6186, #89253e);
+        background-size: 400% 400%;
+        animation: gradientMove 6s ease infinite;
+      }
+
+      /* Snow */
+      .bg-snow {
+        background: linear-gradient(-45deg, #e0eafc, #cfdef3);
+        background-size: 400% 400%;
+        animation: gradientMove 12s ease infinite;
+      }
+
+      /* Mist */
+      .bg-mist {
+        background: linear-gradient(-45deg, #606c88, #3f4c6b);
+        background-size: 400% 400%;
+        animation: gradientMove 12s ease infinite;
+      }
+
+      /* Generic fallback */
+      .bg-default {
+        background: linear-gradient(-45deg, #2193b0, #6dd5ed);
+        background-size: 400% 400%;
+        animation: gradientMove 10s ease infinite;
+      }
+
+      /* Animation */
+      @keyframes gradientMove {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+    </style>
+  </head>
+  <body
+    id="weather-bg"
+    class="min-h-screen flex flex-col items-center p-8 text-base-content"
+  >
+    <h1 class="text-4xl font-bold mb-6">🌤️ Weather App</h1>
+
+    <form
+      id="form"
+      class="card bg-base-100 shadow-xl p-5 w-full max-w-md flex gap-3"
+    >
+      <input
+        type="text"
+        id="input"
+        placeholder="Enter city name"
+        class="input input-bordered w-full"
+      />
+      <button class="btn btn-primary" type="submit">Search</button>
+    </form>
+
+    <div
+      id="result"
+      class="w-full max-w-md mt-6 flex justify-center items-center min-w-[400px] min-h-[200px]"
+    ></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
